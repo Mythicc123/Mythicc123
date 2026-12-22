@@ -8,15 +8,7 @@ I'm looking for a paid internship or entry-level role in DevOps, cloud or softwa
 
 [ariaspresso.com.au](https://ariaspresso.com.au) takes real orders for Sunday pickup. It runs on Astro and Cloudflare Workers, with Square handling payments.
 
-```mermaid
-flowchart LR
-    Customer -->|Orders| Site["Astro site and Worker<br/>on Cloudflare"]
-    Site -->|Prices and checkout| Square
-    Site -->|Enquiries| KV["Workers KV and email"]
-    Cron["Hourly job"] -->|Compares prices| Square
-    Cron -->|Repeated mismatch| Email["Email to me"]
-    Actions["GitHub Actions"] -->|Checks after each deploy| Site
-```
+![Customers order through an Astro site and Worker on Cloudflare, which gets prices and checkout from Square and sends enquiries to Workers KV and email. An hourly job compares prices with Square and emails me on a repeated mismatch. GitHub Actions checks the site after each deploy.](ariaspresso-architecture.svg)
 
 - Customers are charged Square's catalog price, and an idempotency key per basket stops a retried checkout from creating a second order.
 - Unit tests and a build check run on every pull request, and I run a Playwright suite of the basket flow locally. After each deploy, a check on the live site opens a GitHub issue if something fails and closes it on recovery.

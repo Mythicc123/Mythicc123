@@ -2,7 +2,7 @@
 
 Software Engineering (Honours) student at UTS in Sydney, working towards DevOps and SRE. I co-run a coffee cart, aria’spresso, and I built the site that takes its orders and payments. I also keep it running.
 
-I'm looking for a paid internship or entry-level role in DevOps, cloud or software in Sydney, and I'd happily join a startup. I have full Australian work rights and graduate in mid-2028. [LinkedIn](https://www.linkedin.com/in/meeko-estores/)
+I'm looking for a paid internship or entry-level role in DevOps, cloud or software in Sydney, and I'd happily join a startup. I have full Australian work rights and graduate in mid-2028. [Portfolio](https://portfolio-site.ariaspresso.workers.dev) · [LinkedIn](https://www.linkedin.com/in/meeko-estores/)
 
 ## In production: aria’spresso
 

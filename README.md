@@ -8,9 +8,9 @@ I'm looking for a paid internship or entry-level role in DevOps, cloud or softwa
 
 [ariaspresso.com.au](https://ariaspresso.com.au) takes real orders for Sunday pickup. It runs on Astro and Cloudflare Workers, with Square handling payments.
 
-![Customers order through an Astro site and Worker on Cloudflare, which gets prices and checkout from Square and sends enquiries to Workers KV and email. An hourly job compares prices with Square and emails me on a repeated mismatch. GitHub Actions checks the site after each deploy.](ariaspresso-architecture.svg)
+![Customers order through an Astro site and Worker on Cloudflare, which gets prices and checkout from Square and sends enquiries to Workers KV and email. An hourly job compares menu drink prices with Square and emails me on a repeated mismatch. GitHub Actions checks the site after each deploy.](ariaspresso-architecture.svg)
 
-- Customers are charged Square's catalog price, and an idempotency key per basket stops a retried checkout from creating a second order.
+- Menu drinks are charged at Square's catalog price, and specials at the price set on the site. An idempotency key per basket stops a retried checkout from creating a second order.
 - Unit tests and a build check run on every pull request, and I run a Playwright suite of the basket flow locally. After each deploy, a check on the live site opens a GitHub issue if something fails and closes it on recovery.
 - Claude Code and Codex write much of the code. I make the design decisions and run it.
 
@@ -31,7 +31,7 @@ A small Go coffee-order API with its cluster, monitoring and releases in separat
 
 - **[lightrag-aws-deployment](https://github.com/Mythicc123/lightrag-aws-deployment)** puts a RAG pipeline on EC2 with Terraform. GitHub Actions signs in through OIDC, so no AWS access keys are stored. It's switched off between demos to save money.
 - **[blue-green-deployment](https://github.com/Mythicc123/blue-green-deployment)** switches Nginx to the new version only after a health check passes, and switches back if the smoke tests fail. In a Docker load test, no requests failed across 20 switches.
-- **[mcp-servers](https://github.com/Mythicc123/mcp-servers)** has four TypeScript servers that let an AI assistant query AWS, GitHub Actions, Planning Center and ETF prices.
+- **[mcp-servers](https://github.com/Mythicc123/mcp-servers)** has four TypeScript servers that let an AI assistant read AWS, GitHub Actions, Planning Center and ETF prices. Two can also make changes: assign Planning Center volunteers and start GitHub workflows.
 
 ## Tools I use
 
